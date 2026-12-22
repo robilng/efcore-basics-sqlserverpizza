@@ -34,5 +34,29 @@ namespace ContosoPizza.Operations
             }
 
         }
+
+        public void Customer(int id)
+        {
+            using var context = new ContosoPizzaContext();
+            // Read customers from the database using Fluent API syntax
+            var customers = context.Customers
+                .Where(c => c.Id == id)
+                .OrderBy(c => c.FirstName);
+            // Read customers from the database using LINQ query syntax
+            var customers2 = from c in context.Customers
+                             where c.Id == id   
+                             orderby c.FirstName
+                             select c;
+            foreach (var c in customers)
+            {
+                Console.WriteLine($"Id: {c.Id}");
+                Console.WriteLine($"First Name: {c.FirstName}");
+                Console.WriteLine($"Last Name: {c.LastName}");
+                Console.WriteLine($"Address: {c.Address}");
+                Console.WriteLine($"Phone Number: {c.PhoneNumber}");
+                Console.WriteLine($"Email: {c.Email}");
+                Console.WriteLine(new string('-', 20));
+            }
+        }
     }
 }
