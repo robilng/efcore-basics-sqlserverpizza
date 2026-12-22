@@ -37,5 +37,35 @@ namespace ContosoPizza.Operations
             }
 
         }
+
+        public void Customer(string firstName, string lastName, string? address, string? phone, string? email, Order order)
+        {
+            using var context = new ContosoPizzaContext();
+            Customer customer = new Customer
+            {
+                FirstName = firstName,
+                LastName = lastName,
+                Address = address,
+                PhoneNumber = phone,
+                Email = email,
+                Orders = new List<Order> { order }
+            };
+            context.Customers.Add(customer);
+            try
+            {
+                context.SaveChanges();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+                if (ex.InnerException != null)
+                {
+                    Console.WriteLine(ex.InnerException.Message);
+                }
+            }
+        }
+
+
+
     }
 }
