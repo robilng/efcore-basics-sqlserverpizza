@@ -8,7 +8,7 @@ using System.Buffers;
 
 
 //READ
-new Read().Product(10.00m);
+new Read().Product(3);
 
 //UPDATE
 //new Update().Product("Margherita", 12.99m);
